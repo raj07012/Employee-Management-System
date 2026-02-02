@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Management System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <table>
+      <tr>
+        <td>
+          <form autocomplete="off" onsubmit="onFormSubmit()">
+            <div>
+              <label for="name">Name</label>
+              <input type="text" name="name" id="name" />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input type="email" name="email" id="email" />
+            </div>
+            <div>
+              <label for="address">Address</label><br />
+              <textarea rows="2"></textarea>
+            </div>
+            <div>
+              <label for="ph.no">Phone Number</label>
+              <input type="number" name="ph.no" id="ph.no" />
+            </div>
+            <div>
+              Gender:
+              <input type="radio" name="gender" id="male" />
+              <label for="male">Male</label>
+              <input type="radio" name="gender" id="female" />
+              <label for="female">Female</label>
+            </div>
+            <div id="hobbies">
+              Hobbies:
+              <input type="checkbox" name="cricket" id="cricket" />
+              <label for="cricket">Cricket</label>
+              <input type="checkbox" name="swimming" id="swimming" />
+              <label for="swimming">Swimming</label>
+              <input type="checkbox" name="reading" id="reading" />
+              <label for="reading">Reading</label>
+            </div>
+            <div>
+              Designation: <br />
+              <select name="designation" id="designation">
+                <option>Select an designation</option>
+                <option value="software-developer">Software Developer</option>
+                <option value="ai-ml-engineer">AI/ML Engineer</option>
+                <option value="devops-engineer">DevOps Engineer</option>
+                <option value="product manager">Product Manager</option>
+              </select>
+            </div>
+
+            <div class="btn">
+              <input type="submit" value="Submit" />
+              <input type="reset" value="Reset" />
+            </div>
+          </form>
+        </td>
+        <td>
+          <table class="list" id="storeList">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Ph.No</th>
+                <th>Gender</th>
+                <th>Hobbies</th>
+                <th>Designation</th>
+              </tr>
+            </thead>
+          </table>
+        </td>
+      </tr>
+    </table>
+    <script src="script.js"></script>
+  </body>
+</html>
