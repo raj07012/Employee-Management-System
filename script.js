@@ -1,5 +1,5 @@
 let selectedRow = null;
-const STORAGE_KEY = 'employeeData';
+const STORAGE_KEY = 'employees';
 
 window.onload = function () {
   loadData();
@@ -24,38 +24,30 @@ function onFormSubmit() {
 
 function getFormData() {
   let hobbies = [];
-  let hobbyInputs = document.querySelectorAll(
-    "#hobbies input[type='checkbox']",
-  );
 
-  for (let i = 0; i < hobbyInputs.length; i++) {
-    if (hobbyInputs[i].checked) {
-      hobbies.push(hobbyInputs[i].nextElementSibling.innerText);
-    }
-  }
+  if (document.getElementById('cricket').checked) hobbies.push('Cricket');
+  if (document.getElementById('swimming').checked) hobbies.push('Swimming');
+  if (document.getElementById('reading').checked) hobbies.push('Reading');
 
-  let genderValue = '';
-  if (document.getElementById('male').checked) genderValue = 'male';
-  if (document.getElementById('female').checked) genderValue = 'female';
+  let gender = '';
+  if (document.getElementById('male').checked) gender = 'Male';
+  if (document.getElementById('female').checked) gender = 'Female';
+
+  let designation = document.querySelector('select').value;
 
   return {
     name: document.getElementById('name').value,
     email: document.getElementById('email').value,
-    address: document.querySelector('textarea').value,
-    phone: document.getElementById('ph.no').value,
-    gender: genderValue,
+    address: document.getElementById('address').value,
+    phone: document.getElementById('phone').value,
+    gender: gender,
     hobbies: hobbies.join(', '),
-    designation: document.getElementById('designation').value,
+    designation: designation,
   };
 }
 
 function insertRecord(data) {
-  let table =
-    document.getElementById('storeList').tBodies[0] ||
-    document
-      .getElementById('storeList')
-      .appendChild(document.createElement('tbody'));
-
+  let table = document.getElementById('storeList');
   let row = table.insertRow();
 
   row.insertCell(0).innerHTML = data.name;
@@ -66,8 +58,8 @@ function insertRecord(data) {
   row.insertCell(5).innerHTML = data.hobbies;
   row.insertCell(6).innerHTML = data.designation;
   row.insertCell(7).innerHTML =
-    '<button onclick="onEdit(this)">Edit</button> ' +
-    '<button onclick="onDelete(this)">Delete</button>';
+    '<button class="btn btn-sm btn-warning me-1" onclick="onEdit(this)">Edit</button>' +
+    '<button class="btn btn-sm btn-danger" onclick="onDelete(this)">Delete</button>';
 }
 
 function onEdit(btn) {
@@ -75,26 +67,27 @@ function onEdit(btn) {
 
   document.getElementById('name').value = selectedRow.cells[0].innerHTML;
   document.getElementById('email').value = selectedRow.cells[1].innerHTML;
-  document.querySelector('textarea').value = selectedRow.cells[2].innerHTML;
-  document.getElementById('ph.no').value = selectedRow.cells[3].innerHTML;
+  document.getElementById('address').value = selectedRow.cells[2].innerHTML;
+  document.getElementById('phone').value = selectedRow.cells[3].innerHTML;
 
   document.getElementById('male').checked = false;
   document.getElementById('female').checked = false;
-  document.getElementById(selectedRow.cells[4].innerHTML).checked = true;
+  document.getElementById(
+    selectedRow.cells[4].innerHTML.toLowerCase(),
+  ).checked = true;
 
-  let hobbyInputs = document.querySelectorAll(
-    "#hobbies input[type='checkbox']",
-  );
-  let hobbyText = selectedRow.cells[5].innerHTML;
+  let hobbies = selectedRow.cells[5].innerHTML;
 
-  for (let i = 0; i < hobbyInputs.length; i++) {
-    hobbyInputs[i].checked =
-      hobbyText.indexOf(hobbyInputs[i].nextElementSibling.innerText) !== -1;
-  }
+  document.getElementById('cricket').checked =
+    hobbies.indexOf('Cricket') !== -1;
+  document.getElementById('swimming').checked =
+    hobbies.indexOf('Swimming') !== -1;
+  document.getElementById('reading').checked =
+    hobbies.indexOf('Reading') !== -1;
 
-  document.getElementById('designation').value = selectedRow.cells[6].innerHTML;
+  document.querySelector('select').value = selectedRow.cells[6].innerHTML;
 
-  document.querySelector("input[type='submit']").value = 'Update';
+  document.querySelector("button[type='submit']").innerText = 'Update';
 }
 
 function updateRecord(data) {
@@ -108,9 +101,9 @@ function updateRecord(data) {
 }
 
 function onDelete(btn) {
-  if (confirm('Are you sure you want to delete this record?')) {
+  if (confirm('Are you sure you want to delete this employee?')) {
     let row = btn.parentElement.parentElement;
-    document.getElementById('storeList').deleteRow(row.rowIndex);
+    document.getElementById('storeList').deleteRow(row.rowIndex - 1);
     saveData();
     resetForm();
   }
@@ -119,14 +112,14 @@ function onDelete(btn) {
 function resetForm() {
   document.querySelector('form').reset();
   selectedRow = null;
-  document.querySelector("input[type='submit']").value = 'Submit';
+  document.querySelector("button[type='submit']").innerText = 'Submit';
 }
 
 function validateForm() {
   let name = document.getElementById('name').value;
   let email = document.getElementById('email').value;
-  let phone = document.getElementById('ph.no').value;
-  let designation = document.getElementById('designation').value;
+  let phone = document.getElementById('phone').value;
+  let designation = document.querySelector('select').value;
 
   if (name === '') {
     alert('Name is required');
@@ -147,12 +140,12 @@ function validateForm() {
     !document.getElementById('male').checked &&
     !document.getElementById('female').checked
   ) {
-    alert('Select gender');
+    alert('Please select gender');
     return false;
   }
 
-  if (designation === 'Select an designation') {
-    alert('Select designation');
+  if (designation === 'Select designation') {
+    alert('Please select designation');
     return false;
   }
 
@@ -160,13 +153,11 @@ function validateForm() {
 }
 
 function saveData() {
-  let tbody = document.getElementById('storeList').tBodies[0];
-  if (!tbody) return;
-
+  let table = document.getElementById('storeList');
   let data = [];
 
-  for (let i = 0; i < tbody.rows.length; i++) {
-    let row = tbody.rows[i];
+  for (let i = 0; i < table.rows.length; i++) {
+    let row = table.rows[i];
     data.push({
       name: row.cells[0].innerHTML,
       email: row.cells[1].innerHTML,
